@@ -47,11 +47,12 @@
   <link href="assets/css/anniversary-celebration.css" rel="stylesheet">
   <link href="assets/css/community.css?v=1" rel="stylesheet">
   <link href="assets/css/navigation.css?v=1" rel="stylesheet">
-  <link href="assets/css/public-design.css?v=40" rel="stylesheet">
+  <link href="assets/css/public-design.css?v=41" rel="stylesheet">
   <link href="assets/css/logo-transparente.css?v=40" rel="stylesheet">
 </head>
 
 <body class="index-page visual-refresh">
+  <a class="skip-content" href="#contenido">Saltar al contenido</a>
 
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="header-container container-xl d-flex align-items-center justify-content-between">
@@ -73,7 +74,7 @@
           <li class="dropdown"><button type="button" class="nav-dropdown-button" aria-expanded="false" aria-controls="nav-connect">Conecta <i class="bi bi-chevron-down" aria-hidden="true"></i></button><ul id="nav-connect"><li><a href="#solo-por-hoy">Solo por hoy</a></li><li><a href="#un-mensaje">Una pregunta, un mensaje</a></li><li><a href="#esperanza">Tarjetas de esperanza</a></li><li><a href="#directorio">Directorio de reuniones</a></li></ul></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Abrir menú móvil"></i>
+        <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Abrir menú móvil" aria-expanded="false"></button>
       </nav>
 
       <a class="btn-getstarted" href="#contacto">
@@ -83,17 +84,17 @@
     </div>
   </header>
 
-  <main class="main">
+  <main class="main" id="contenido" tabindex="-1">
 
     <!-- Hero Section -->
     <section id="inicio" class="hero section">
       <div class="hero-pattern" aria-hidden="true"></div>
 
-      <div class="container position-relative" data-aos="fade-up" data-aos-delay="100">
+      <div class="container position-relative">
         <div class="row align-items-center gy-5">
 
           <div class="col-lg-6">
-            <div class="hero-content" data-aos="fade-up" data-aos-delay="200">
+            <div class="hero-content">
               <div class="eyebrow mb-4">
                 <i class="bi bi-people-fill"></i>
                 Grupo abierto desde 2013
@@ -126,7 +127,7 @@
           </div>
 
           <div class="col-lg-6">
-            <div class="hero-logo-wrap" data-aos="zoom-in" data-aos-delay="300">
+            <div class="hero-logo-wrap">
               <div class="hero-logo-glow"></div>
               <img src="assets/img/logo-amigos-verdaderos-transparente.png" alt="Emblema del Grupo Amigos Verdaderos" class="group-logo group-logo--transparent hero-logo img-fluid">
               <div class="hero-logo-caption">
@@ -138,7 +139,7 @@
 
         </div>
 
-        <div class="row value-row gy-3" data-aos="fade-up" data-aos-delay="450">
+        <div class="row value-row gy-3">
           <div class="col-6 col-lg-3">
             <div class="value-item">
               <i class="bi bi-sunrise"></i>
@@ -165,14 +166,23 @@
           </div>
         </div>
       </div>
-    </section><!-- /Hero Section -->
+    </section>
+    <nav class="visit-paths" aria-label="Encuentra lo que necesitas">
+      <div class="container visit-paths-inner">
+        <p>¿Por dónde<br><strong>quieres comenzar?</strong></p>
+        <a href="#reuniones"><i class="bi bi-calendar-week" aria-hidden="true"></i><span>Quiero asistir<small>Horarios y ubicación</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a href="#como-funciona"><i class="bi bi-door-open" aria-hidden="true"></i><span>Es mi primera vez<small>Conoce qué esperar</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a href="#solo-por-hoy"><i class="bi bi-book" aria-hidden="true"></i><span>Un momento para mí<small>La reflexión de hoy</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </nav>
+<!-- /Hero Section -->
 
     <!-- About Section -->
     <section id="nosotros" class="about section">
-      <div class="container" data-aos="fade-up">
+      <div class="container">
         <div class="row gy-5 align-items-center">
 
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+          <div class="col-lg-6">
             <span class="section-kicker">QUIÉNES SOMOS</span>
             <h2>Un lugar seguro para comenzar de nuevo</h2>
             <p class="lead-copy">
@@ -221,7 +231,7 @@
             </div>
           </div>
 
-          <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="col-xl-6">
             <div class="image-wrapper">
               <img
                 src="assets/img/grupo.png"
@@ -247,14 +257,22 @@
 
     <section id="reuniones" class="meetings section light-background">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title">
           <span class="section-kicker">HORARIOS</span>
           <h2>Nuestras reuniones</h2>
           <p>Nos reunimos tres veces por semana en la parroquia Luz de América, Santo Domingo.</p>
         </div>
 
-        <div class="row gy-4 justify-content-center">
-          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="meeting-planner" id="meeting-planner" hidden>
+          <div class="planner-heading"><span class="section-kicker">PLANIFICA TU VISITA</span><h3>Nos encontramos esta semana.</h3><p>Elige una de las próximas reuniones habituales.</p></div>
+          <div class="planner-options" id="planner-options" role="group" aria-label="Próximas reuniones"></div>
+          <div class="planner-detail"><div aria-live="polite" aria-atomic="true"><span class="planner-label">Tu próxima visita</span><h4 id="planner-date"></h4><p><i class="bi bi-clock" aria-hidden="true"></i> 20:00 · Hora de Ecuador</p></div><div class="planner-actions"><a class="community-button" href="#ubicacion"><i class="bi bi-geo-alt" aria-hidden="true"></i> Cómo llegar</a><button type="button" class="community-button community-button-outline" id="planner-save"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Guardar en calendario</button></div></div>
+          <p class="planner-footnote">Horario habitual del grupo. <a href="#contacto">Consulta con nosotros</a> si hay cambios por feriados o celebraciones. El archivo de calendario no se actualiza automáticamente.</p>
+          <p class="planner-status" id="planner-status" role="status"></p>
+        </div>
+        <details class="regular-schedule"><summary>Horario semanal · martes, jueves y sábados a las 20:00 <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+<div class="row gy-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
             <article class="meeting-card featured">
               <div class="featured-label">Reunión presencial</div>
               <div class="meeting-day"><span>MAR</span><strong>20h00</strong></div>
@@ -266,7 +284,7 @@
             </article>
           </div>
 
-          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="180">
+          <div class="col-md-6 col-lg-4">
             <article class="meeting-card featured">
               <div class="featured-label">Reunión presencial</div>
               <div class="meeting-day"><span>JUE</span><strong>20h00</strong></div>
@@ -278,7 +296,7 @@
             </article>
           </div>
 
-          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="260">
+          <div class="col-md-6 col-lg-4">
             <article class="meeting-card featured">
               <div class="featured-label">Reunión presencial</div>
               <div class="meeting-day"><span>SÁB</span><strong>20h00</strong></div>
@@ -291,7 +309,8 @@
           </div>
         </div>
 
-        <div class="meeting-notice mt-5" data-aos="fade-up">
+        </details>
+        <div class="meeting-notice mt-5">
           <i class="bi bi-clock-fill"></i>
           <p class="mb-0">
             <strong>Puntualidad:</strong> las reuniones están programadas para las 20h00 y se esperan 10 minutos antes de dar inicio.
@@ -345,6 +364,7 @@
               <span class="sph-ribbon" aria-hidden="true"></span>
               <span class="sph-running-head">UN ESPACIO PARA REFLEXIONAR</span>
               <div class="sph-daily">
+                <div class="reading-tools" id="reading-tools" hidden role="group" aria-label="Tamaño del texto de la reflexión"><span>Lectura cómoda</span><button type="button" data-reading-size="normal" aria-pressed="true" aria-label="Texto normal">A</button><button type="button" data-reading-size="large" aria-pressed="false" aria-label="Texto grande">A+</button></div>
                 <span class="sph-small-label">MEDITACIÓN DIARIA EN ESPAÑOL</span>
                 <time id="sph-date" class="sph-date">Una lectura para cada día</time>
                 <h3 id="sph-title">Tu lectura de hoy</h3>
@@ -385,7 +405,7 @@
 
       <div class="container position-relative">
         <div class="row align-items-end gy-4 mb-5">
-          <div class="col-lg-7" data-aos="fade-right">
+          <div class="col-lg-7">
             <span class="section-kicker">UN AÑO MÁS EN RECUPERACIÓN</span>
             <h2 class="anniversary-title">Aniversarios del mes</h2>
             <p id="anniversary-intro" class="anniversary-intro">
@@ -393,7 +413,7 @@
             </p>
           </div>
 
-          <div class="col-lg-5" data-aos="fade-left">
+          <div class="col-lg-5">
             <div class="anniversary-actions">
               <div class="anniversary-period">
                 <i class="bi bi-calendar2-month"></i>
@@ -427,7 +447,7 @@
           </div>
         </noscript>
 
-        <div class="anniversary-message mt-4" data-aos="fade-up">
+        <div class="anniversary-message mt-4">
           <i class="bi bi-stars"></i>
           <p>
             Cada aniversario representa esperanza: la recuperación es posible, un día a la vez.
@@ -439,14 +459,14 @@
     <!-- Group Rules Section -->
     <section id="normas" class="group-rules section">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title">
           <span class="section-kicker">CONVIVENCIA Y SERVICIO</span>
           <h2>Normas internas del grupo</h2>
           <p>Estas normas fueron formuladas a conciencia del grupo para el bienestar de nuestras reuniones.</p>
         </div>
 
         <div class="row gy-5 align-items-start">
-          <div class="col-lg-5" data-aos="fade-right" data-aos-delay="100">
+          <div class="col-lg-5">
             <a href="assets/img/normas-internas.jpeg" class="norms-image-card glightbox" aria-label="Abrir imagen completa de las normas internas">
               <img src="assets/img/normas-internas.jpeg" alt="Normas internas del Grupo Amigos Verdaderos" loading="lazy">
               <span><i class="bi bi-arrows-fullscreen"></i> Ver imagen completa</span>
@@ -461,7 +481,7 @@
             </div>
           </div>
 
-          <div class="col-lg-7" data-aos="fade-left" data-aos-delay="180">
+          <div class="col-lg-7">
             <div class="norms-list">
               <article class="norm-item"><span>1</span><div><h3>Puntualidad</h3><p>Las reuniones iniciarán a las 8 p. m. y se esperarán 10 minutos para dar inicio.</p></div></article>
               <article class="norm-item"><span>2</span><div><h3>Uso del celular</h3><p>El celular se debe utilizar en modo silencio al iniciar las reuniones y se lo utilizará solo en casos de emergencia.</p></div></article>
@@ -483,14 +503,14 @@
     <!-- How It Works Section -->
     <section id="como-funciona" class="steps section">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title">
           <span class="section-kicker">TU PRIMERA REUNIÓN</span>
           <h2>¿Qué sucede cuando llegas?</h2>
           <p>No tienes que saber nada del programa para comenzar.</p>
         </div>
 
         <div class="row gy-4 steps-row">
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-lg-4">
             <div class="step-card">
               <span class="step-number">01</span>
               <div class="step-icon"><i class="bi bi-door-open"></i></div>
@@ -499,7 +519,7 @@
             </div>
           </div>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-4">
             <div class="step-card">
               <span class="step-number">02</span>
               <div class="step-icon"><i class="bi bi-ear"></i></div>
@@ -508,7 +528,7 @@
             </div>
           </div>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="col-lg-4">
             <div class="step-card">
               <span class="step-number">03</span>
               <div class="step-icon"><i class="bi bi-arrow-repeat"></i></div>
@@ -524,7 +544,7 @@
     <section class="principles section dark-background">
       <div class="container position-relative">
         <div class="row align-items-center gy-5">
-          <div class="col-lg-5" data-aos="fade-right">
+          <div class="col-lg-5">
             <span class="section-kicker light">NUESTROS PRINCIPIOS</span>
             <h2>La recuperación se vive en comunidad</h2>
             <p>
@@ -536,28 +556,28 @@
 
           <div class="col-lg-7">
             <div class="row gy-4">
-              <div class="col-md-6" data-aos="zoom-in" data-aos-delay="100">
+              <div class="col-md-6">
                 <div class="principle-card">
                   <i class="bi bi-incognito"></i>
                   <h3>Anonimato</h3>
                   <p>Cuidamos la identidad de quienes participan y evitamos divulgar lo escuchado.</p>
                 </div>
               </div>
-              <div class="col-md-6" data-aos="zoom-in" data-aos-delay="160">
+              <div class="col-md-6">
                 <div class="principle-card">
                   <i class="bi bi-hand-thumbs-up"></i>
                   <h3>Respeto</h3>
                   <p>No damos sermones ni discutimos la experiencia de otra persona.</p>
                 </div>
               </div>
-              <div class="col-md-6" data-aos="zoom-in" data-aos-delay="220">
+              <div class="col-md-6">
                 <div class="principle-card">
                   <i class="bi bi-heart-pulse"></i>
                   <h3>Recuperación</h3>
                   <p>Compartimos herramientas prácticas para mantenernos limpios un día a la vez.</p>
                 </div>
               </div>
-              <div class="col-md-6" data-aos="zoom-in" data-aos-delay="280">
+              <div class="col-md-6">
                 <div class="principle-card">
                   <i class="bi bi-person-raised-hand"></i>
                   <h3>Participación voluntaria</h3>
@@ -573,14 +593,14 @@
     <!-- Resources Section -->
     <section id="recursos" class="resources section light-background">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title">
           <span class="section-kicker">INFORMACIÓN ÚTIL</span>
           <h2>Recursos para dar el siguiente paso</h2>
           <p>Encuentra lecturas, información del grupo y respuestas para acercarte a la recuperación.</p>
         </div>
 
         <div class="row gy-4">
-          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-md-6 col-xl-3">
             <a href="assets/img/12pasos.png"
               class="resource-card glightbox"
               data-gallery="recursos-na">
@@ -607,7 +627,7 @@
             </a>
           </div>
 
-          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="180">
+          <div class="col-md-6 col-xl-3">
             <a href="#normas" class="resource-card">
               <div class="resource-icon"><i class="bi bi-card-checklist"></i></div>
               <h3>Normas del grupo</h3>
@@ -616,7 +636,7 @@
             </a>
           </div>
 
-          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="260">
+          <div class="col-md-6 col-xl-3">
             <a href="#preguntas" class="resource-card">
               <div class="resource-icon"><i class="bi bi-question-circle"></i></div>
               <h3>Preguntas frecuentes</h3>
@@ -625,7 +645,7 @@
             </a>
           </div>
 
-          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="340">
+          <div class="col-md-6 col-xl-3">
             <a href="#contacto" class="resource-card">
               <div class="resource-icon"><i class="bi bi-people-fill"></i></div>
               <h3>Para familiares</h3>
@@ -641,7 +661,7 @@
     <section id="preguntas" class="faq section">
       <div class="container">
         <div class="row gy-5">
-          <div class="col-lg-5" data-aos="fade-right">
+          <div class="col-lg-5">
             <span class="section-kicker">PREGUNTAS FRECUENTES</span>
             <h2>Es normal tener dudas antes de asistir</h2>
             <p>
@@ -654,7 +674,7 @@
             </div>
           </div>
 
-          <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+          <div class="col-lg-7">
             <div class="accordion" id="faqAccordion">
               <div class="accordion-item">
                 <h3 class="accordion-header">
@@ -707,7 +727,7 @@
 
     <!-- CTA Section -->
     <section class="cta section">
-      <div class="container" data-aos="zoom-in">
+      <div class="container">
         <div class="cta-box">
           <div class="cta-symbol" aria-hidden="true"><i class="bi bi-heart-fill"></i></div>
           <div class="row align-items-center gy-4 position-relative">
@@ -727,14 +747,14 @@
     <!-- Contact and Location Section -->
     <section id="contacto" class="contact section light-background">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title">
           <span class="section-kicker">CONTACTO Y UBICACIÓN</span>
           <h2>Visítanos en Luz de América</h2>
           <p>Encuentra la ubicación del grupo y nuestros contactos para planificar tu visita.</p>
         </div>
 
         <div class="row gy-4 align-items-stretch">
-          <div class="col-lg-5" data-aos="fade-right" data-aos-delay="100">
+          <div class="col-lg-5">
             <div class="contact-panel">
               <div class="contact-panel-head">
                 <img class="group-logo group-logo--seal" src="assets/img/logo-amigos-verdaderos.png" alt="Logo Amigos Verdaderos">
@@ -831,7 +851,7 @@
             </div>
           </div>
 
-          <div class="col-lg-7" id="ubicacion" data-aos="fade-left" data-aos-delay="200">
+          <div class="col-lg-7" id="ubicacion">
             <div class="map-card">
               <div class="map-card-head">
                 <div>
@@ -1047,7 +1067,7 @@
   <script src="assets/js/main.js"></script>
 
   <!-- Corrección del menú móvil: debe cargarse después de main.js -->
-  <script src="assets/js/mobile-menu.js"></script>
+  <script src="assets/js/mobile-menu.js?v=41"></script>
 
   <!-- Supabase: datos públicos y autenticación -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1057,7 +1077,7 @@
 
   <!-- Contactos flotantes y aniversarios dinámicos -->
   <script src="assets/js/anniversary-model.js"></script>
-  <script src="assets/js/anniversary-experience.js?v=40"></script>
+  <script src="assets/js/anniversary-experience.js?v=41"></script>
   <script src="assets/js/contactos-aniversarios.js?v=services-7"></script>
 
   <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
@@ -1065,5 +1085,7 @@
   <script src="assets/js/community-model.js?v=1"></script>
   <script src="assets/js/community.js?v=40"></script>
   <script src="assets/js/navigation.js?v=1"></script>
+  <script src="assets/js/public-experience.js?v=41"></script>
 </body>
 </html>
+
