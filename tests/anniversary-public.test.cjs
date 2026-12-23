@@ -38,9 +38,9 @@ test('errores de conexión ofrecen reintento',async()=>{
 });
 test('calendario permite buscar, seleccionar día y navegar de diciembre a enero',()=>{
   const elements=new Map();
-  const element=()=>({innerHTML:'',textContent:'',hidden:false,dataset:{},removeAttribute(){},focus(){},addEventListener(type,fn){this[type]=fn;}});
+  const element=()=>({innerHTML:'',textContent:'',hidden:false,dataset:{},removeAttribute(){},setAttribute(name,value){this[name]=value;},focus(){},addEventListener(type,fn){this[type]=fn;}});
   const previous=element(),next=element();previous.dataset.move='-1';next.dataset.move='1';
-  const root={...element(),querySelector(selector){if(selector==='[data-move="-1"]')return previous;if(selector==='[data-move="1"]')return next;if(!elements.has(selector))elements.set(selector,element());return elements.get(selector);},querySelectorAll(){return[previous,next];}};
+  const root={...element(),querySelector(selector){if(selector==='[data-move="-1"]')return previous;if(selector==='[data-move="1"]')return next;if(!elements.has(selector))elements.set(selector,element());return elements.get(selector);},querySelectorAll(selector){return selector==='[data-move]'?[previous,next]:[];}};
   const handlers={};const M=require('../assets/js/anniversary-model.js');
   const window={AnniversaryModel:{...M,today:()=>M.date(2026,12,15)},addEventListener:(name,fn)=>handlers[name]=fn};
   const document={getElementById:id=>id==='anniversary-calendar'?root:null,addEventListener(){}};
@@ -61,3 +61,4 @@ test('calendario permite buscar, seleccionar día y navegar de diciembre a enero
   assert.match(elements.get('#ann-month-label').textContent,/diciembre de 2027/);
   assert.match(elements.get('#ann-month-shortcuts').innerHTML,/data-month="12" aria-pressed="true"/);
 });
+

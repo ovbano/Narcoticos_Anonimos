@@ -5,7 +5,7 @@
   const fmt = d => new Intl.DateTimeFormat('es-EC',{day:'numeric',month:'long',year:'numeric'}).format(d);
   const monthName = d => new Intl.DateTimeFormat('es-EC',{month:'long',year:'numeric'}).format(d);
   const normalize = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
-  let items = [], cursor=M.today(), selected=null, query='';
+  let items = [], cursor=M.today(), selected=null, query='', view='calendar';
   const link = event => M.url(event.item,event.year,location.href);
   const eventRows = () => {
     const rows=[];
@@ -22,9 +22,22 @@
     if(!root || root.dataset.ready) return;
     root.dataset.ready='true'; root.className='ann-explorer'; root.removeAttribute('aria-live');
     root.innerHTML=`<div class="ann-calendar-cover"><div class="ann-calendar-brand"><img class="group-logo group-logo--seal" src="assets/img/logo-amigos-verdaderos.png" alt="Grupo Amigos Verdaderos" width="58" height="58"><span>NARCÓTICOS ANÓNIMOS<small>Grupo Amigos Verdaderos</small></span></div><div class="ann-calendar-intro"><h3>Cada fecha,<br><em>una nueva vida.</em></h3><p>Un espacio para recordar, acompañar<br>y celebrar nuestra recuperación.</p></div><div class="ann-calendar-metrics"><span><strong id="ann-month-total">0</strong><small>FECHAS ESTE MES</small></span><span><strong id="ann-calendar-year"></strong><small>UN DÍA A LA VEZ</small></span></div></div>
-      <div class="ann-calendar-workspace"><div class="ann-toolbar"><div class="ann-month-nav"><button type="button" class="ann-button ann-square" data-move="-1" aria-label="Mes anterior">←</button><h3 id="ann-month-label"></h3><button type="button" class="ann-button ann-square" data-move="1" aria-label="Mes siguiente">→</button></div><button type="button" class="ann-button" id="ann-today">Volver a hoy</button><label class="ann-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="ann-search" aria-label="Buscar compañero en el mes seleccionado" placeholder="Buscar compañero…"></label></div>
+      <div class="ann-calendar-workspace"><div class="ann-view-controls"><div role="group" aria-label="Vista de aniversarios"><button class="ann-button" type="button" data-view-mode="calendar" aria-pressed="true"><i class="bi bi-calendar3" aria-hidden="true"></i> Calendario</button><button class="ann-button" type="button" data-view-mode="agenda" aria-pressed="false"><i class="bi bi-list-ul" aria-hidden="true"></i> Agenda</button></div><label class="ann-year-label">Año <select id="ann-year" aria-label="Año de los aniversarios"></select></label></div><div class="ann-toolbar"><div class="ann-month-nav"><button type="button" class="ann-button ann-square" data-move="-1" aria-label="Mes anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button><h3 id="ann-month-label"></h3><button type="button" class="ann-button ann-square" data-move="1" aria-label="Mes siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></div><button type="button" class="ann-button" id="ann-today">Volver a hoy</button><label class="ann-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="ann-search" aria-label="Buscar compañero en el mes seleccionado" placeholder="Buscar compañero…"></label></div>
       <nav class="ann-month-shortcuts" id="ann-month-shortcuts" aria-label="Elegir mes"></nav>
       <div class="ann-explorer-layout"><section class="ann-month-sheet" aria-labelledby="ann-month-label"><div class="ann-week" aria-hidden="true">${['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ann-days" id="ann-days"></div><p class="ann-legend"><span><b>●</b> Aniversario</span><span><b>●</b> Celebración</span><span>○ Hoy</span></p></section><section class="ann-agenda"><div class="ann-agenda-heading"><div><span class="ann-kicker">NOS ACOMPAÑAMOS</span><h4 id="ann-agenda-title">La agenda del mes</h4></div><button class="ann-button" type="button" id="ann-clear" hidden>Ver mes</button></div><p id="ann-count" role="status"></p><div id="ann-agenda-list"></div></section></div></div>`;
+    root.querySelectorAll('[data-view-mode]').forEach(button=>button.addEventListener('click',()=>{
+      view=button.dataset.viewMode; selected=null; renderCalendar();
+    }));
+    root.querySelector('#ann-year').addEventListener('change',e=>{cursor=M.date(Number(e.target.value),cursor.getMonth()+1,1);selected=null;renderCalendar();});
+    root.querySelector('#ann-days').addEventListener('keydown',e=>{
+      const button=e.target.closest('[data-day]'); if(!button)return;
+      const keys={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};
+      if(!(e.key in keys))return;
+      e.preventDefault(); const target=M.parse(button.dataset.day);target.setDate(target.getDate()+keys[e.key]);
+      if(target.getFullYear()<1900||target.getFullYear()>2200)return;
+      cursor=M.date(target.getFullYear(),target.getMonth()+1,1);selected=null;renderCalendar();
+      root.querySelector(`[data-day="${M.key(target)}"]`)?.focus();
+    });
     root.querySelectorAll('[data-move]').forEach(button=>button.addEventListener('click',()=>{
       cursor=new Date(cursor.getFullYear(),cursor.getMonth()+Number(button.dataset.move),1,12);selected=null;renderCalendar();button.focus();
     }));
@@ -42,6 +55,9 @@
     setupCalendar();const root=document.getElementById('anniversary-calendar');if(!root)return;
     const savedQuery=query; query=''; const total=eventRows().length; query=savedQuery;
     const rows=eventRows(), y=cursor.getFullYear(),m=cursor.getMonth()+1,now=M.key(M.today());
+    root.dataset.view=view;
+    root.querySelectorAll('[data-view-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.viewMode===view)));
+    root.querySelector('#ann-year').innerHTML=Array.from({length:301},(_,i)=>1900+i).map(year=>`<option value="${year}" ${year===y?'selected':''}>${year}</option>`).join('');
     root.querySelector('#ann-month-total').textContent=String(total).padStart(2,'0');
     root.querySelector('#ann-calendar-year').textContent=y;
     root.querySelector('#ann-month-shortcuts').innerHTML=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'].map((label,index)=>`<button type="button" data-month="${index+1}" aria-pressed="${index+1===m}" aria-label="${esc(monthName(M.date(y,index+1,1)))}">${label}</button>`).join('');
@@ -125,3 +141,4 @@
     for(const id of ['anniversary-calendar','anniversary-detail']){const root=document.getElementById(id);if(root)root.innerHTML='<div class="ann-detail-panel" role="alert"><h2>No pudimos cargar los aniversarios</h2><p>Revisa tu conexión e intenta nuevamente.</p><button type="button" class="ann-button ann-primary" onclick="location.reload()">Reintentar</button></div>';}
   });
 })();
+
